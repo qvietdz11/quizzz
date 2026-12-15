@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Quiz: Cơ sở hạ tầng và Kiến trúc thượng tầng</title>
+<meta name="claude:search" content="Bài trắc nghiệm 20 câu về chủ nghĩa duy vật lịch sử: cơ sở hạ tầng và kiến trúc thượng tầng. Người làm chọn đáp án cho từng câu, nộp bài và xem điểm trên thang 10 cùng đáp án đúng. Giao diện dạng thẻ câu hỏi, giống bài kiểm tra trực tuyến.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#ddd9cf;--ac:#2f6fed;--ok:#1b8a4b;--no:#c9372c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171717;--card:#222;--tx:#eee;--mut:#a09f98;--bd:#3a3a38;--ac:#6b9bff;--ok:#4cc17f;--no:#ff7468}}
+:root[data-theme="dark"]{--bg:#171717;--card:#222;--tx:#eee;--mut:#a09f98;--bd:#3a3a38;--ac:#6b9bff;--ok:#4cc17f;--no:#ff7468}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 4px}p.s{color:var(--mut);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.q b{display:block;margin-bottom:8px}
+label{display:flex;gap:8px;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin-top:6px;cursor:pointer}
+label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+label.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+label.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 18%,transparent)}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+#res{display:none;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+#res .n{font-size:3rem;font-weight:700}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;color:var(--mut);font-size:.9rem;z-index:5}
+</style></head><body><main>
+<h1>Cơ sở hạ tầng và Kiến trúc thượng tầng</h1>
+<p class="s">20 câu trắc nghiệm, thời gian 5 phút (hết giờ tự động nộp bài). Làm xong bấm “Nộp bài” để xem điểm trên thang 10.</p>
+<div id="res"><div>Điểm của bạn</div><div class="n" id="sc"></div><div id="dt"></div><button style="margin-top:12px" onclick="location.reload()">Làm lại</button></div>
+<div id="bar"><span id="cn"></span> · ⏱ <b id="tm">5:00</b></div><div id="qs"></div>
+<button id="sub" onclick="submitQ()">Nộp bài</button>
+</main>
+<script>
+const Q=[
+["Theo quan điểm của chủ nghĩa duy vật lịch sử, cơ sở hạ tầng của xã hội được định nghĩa là:",["Toàn bộ điều kiện vật chất, kỹ thuật và công nghệ phục vụ cho sản xuất xã hội.","Toàn bộ những quan hệ sản xuất hợp thành cơ cấu kinh tế của một xã hội nhất định.","Tổng hợp các yếu tố thuộc lực lượng sản xuất và quan hệ sản xuất của một quốc gia.","Toàn bộ hệ thống đường sá, cầu cống, nhà xưởng và máy móc phục vụ nền kinh tế."],1],
+["Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng là quy luật phản ánh mối quan hệ giữa:",["Lực lượng sản xuất với quan hệ sản xuất trong quá trình sản xuất vật chất.","Tồn tại xã hội với ý thức xã hội thông qua hoạt động thực tiễn của con người.","Quan hệ vật chất với quan hệ tinh thần của một hình thái kinh tế - xã hội.","Kinh tế với chính trị, trong đó chính trị luôn giữ vai trò quyết định kinh tế."],2],
+["Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng có phạm vi tác động như thế nào?",["Là quy luật cơ bản tác động ở mọi hình thái kinh tế - xã hội trong lịch sử.","Chỉ tác động trong các xã hội có sự phân chia giai cấp và đối kháng giai cấp.","Chỉ phát huy tác dụng trong thời kỳ quá độ lên chủ nghĩa xã hội hiện nay.","Chỉ chi phối các nước có nền kinh tế thị trường phát triển ở trình độ cao."],0],
+["Trong kiến trúc thượng tầng của xã hội có giai cấp, bộ phận nào có quyền lực mạnh mẽ nhất và tác động trực tiếp nhất đến cơ sở hạ tầng?",["Các tổ chức tôn giáo và hệ thống các thiết chế văn hóa truyền thống.","Nhà nước – công cụ quyền lực chính trị đặc biệt của giai cấp thống trị.","Các đảng phái chính trị đối lập và các tổ chức đoàn thể quần chúng nhân dân.","Hệ thống các quan điểm triết học, đạo đức và nghệ thuật của xã hội."],1],
+["Trong mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng, yếu tố nào giữ vai trò quyết định?",["Kiến trúc thượng tầng quyết định cơ sở hạ tầng trong mọi giai đoạn lịch sử.","Nhà nước và pháp luật quyết định toàn bộ tính chất của cơ sở hạ tầng.","Cơ sở hạ tầng quyết định sự ra đời, cơ cấu và tính chất của kiến trúc thượng tầng.","Các hình thái ý thức xã hội quyết định sự vận động của quan hệ sản xuất."],2],
+["Cơ sở hạ tầng của một xã hội được hình thành như thế nào?",["Bằng ý chí chủ quan của nhà nước.","Một cách khách quan trong sản xuất.","Qua sự thỏa thuận của các giai cấp.","Nhờ sự áp đặt của hệ tư tưởng mới."],1],
+["Yếu tố nào sau đây không thuộc kết cấu của cơ sở hạ tầng?",["Quan hệ sản xuất thống trị.","Quan hệ sản xuất tàn dư.","Công cụ và tư liệu lao động.","Quan hệ sản xuất mầm mống."],2],
+["Trong cơ sở hạ tầng, yếu tố nào giữ vai trò quyết định bản chất của cả cơ cấu kinh tế?",["Quan hệ sản xuất tàn dư.","Quan hệ sản xuất mầm mống.","Quan hệ sản xuất thống trị.","Quan hệ phân phối sản phẩm."],2],
+["Trong quan hệ giữa kinh tế và chính trị, chính trị được xem là:",["Yếu tố quyết định bản chất kinh tế.","Biểu hiện tập trung của kinh tế.","Sản phẩm thụ động của kinh tế.","Lĩnh vực độc lập hoàn toàn với kinh tế."],1],
+["Khái niệm “Kết cấu hạ tầng” (đường sá, điện, nước) thuộc phạm trù nào?",["Cơ sở hạ tầng.","Lực lượng sản xuất.","Kiến trúc thượng tầng.","Quan hệ sản xuất."],1],
+["Luận điểm nào sau đây phản ánh không chính xác vai trò quyết định của cơ sở hạ tầng đối với kiến trúc thượng tầng?",["Cơ sở hạ tầng nào thì sinh ra kiến trúc thượng tầng tương ứng với nó.","Tính chất của cơ sở hạ tầng quyết định tính chất của kiến trúc thượng tầng.","Mọi sự thay đổi trong kiến trúc thượng tầng đều làm biến đổi ngay cơ sở hạ tầng.","Giai cấp nào thống trị về kinh tế thì cũng chiếm địa vị thống trị về tinh thần."],2],
+["Nguyên nhân sâu xa dẫn đến sự biến đổi căn bản của kiến trúc thượng tầng là do:",["Sự thay đổi trong tư duy và nhận thức của các nhà lãnh đạo chính trị.","Sự biến đổi của cơ sở hạ tầng do sự phát triển của lực lượng sản xuất quy định.","Quá trình giao lưu, tiếp biến văn hóa và tư tưởng giữa các quốc gia trên thế giới.","Sự xuất hiện của các học thuyết triết học mới tiến bộ hơn học thuyết cũ."],1],
+["Khi cơ sở hạ tầng cũ mất đi và cơ sở hạ tầng mới ra đời, sự biến đổi của kiến trúc thượng tầng diễn ra theo quy luật nào?",["Tất cả các yếu tố đều bị xóa bỏ hoàn toàn ngay lập tức để xây dựng lại từ đầu.","Nhà nước và pháp luật biến đổi chậm chạp hơn so với triết học, đạo đức, tôn giáo.","Có yếu tố thay đổi nhanh, có yếu tố thay đổi chậm và có yếu tố được kế thừa.","Chỉ thay đổi về mặt hình thức tổ chức, còn nội dung tư tưởng vẫn giữ nguyên vẹn."],2],
+["Sự tác động trở lại của kiến trúc thượng tầng đối với cơ sở hạ tầng được thể hiện tập trung nhất ở chức năng nào?",["Duy trì, bảo vệ, củng cố và phát triển cơ sở hạ tầng đã sinh ra nó.","Trực tiếp tạo ra của cải vật chất và công cụ lao động mới cho xã hội.","Xóa bỏ hoàn toàn các mâu thuẫn kinh tế nảy sinh trong quá trình sản xuất.","Quyết định xu hướng vận động khách quan của lực lượng sản xuất xã hội."],0],
+["Tại sao trong xã hội có đối kháng giai cấp, kiến trúc thượng tầng nhất thiết phải mang tính giai cấp?",["Vì mọi hoạt động tinh thần của con người đều bị chi phối bởi lợi ích kinh tế cá nhân.","Vì nó phản ánh trực tiếp sự đối kháng về lợi ích kinh tế giữa các giai cấp trong xã hội.","Vì giai cấp bị trị không có khả năng sáng tạo ra các giá trị văn hóa, tư tưởng riêng.","Vì nhà nước luôn cấm đoán mọi hình thức sinh hoạt tư tưởng ngoài hệ tư tưởng chính thống."],1],
+["Sự hình thành cơ sở hạ tầng và kiến trúc thượng tầng xã hội chủ nghĩa có điểm gì khác biệt căn bản so với các hình thái kinh tế - xã hội trước đó?",["Cơ sở hạ tầng hình thành tự phát trong lòng xã hội cũ rồi mới lập nên nhà nước mới.","Kiến trúc thượng tầng vô sản ra đời trước và tạo tiền đề xây dựng cơ sở hạ tầng mới.","Không còn tồn tại bất kỳ yếu tố quan hệ sản xuất tàn dư nào của xã hội cũ.","Kiến trúc thượng tầng không còn mang tính giai cấp mà thuộc về toàn thể nhân loại."],1],
+["Cơ sở hạ tầng ở Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội hiện nay có đặc điểm gì nổi bật?",["Chỉ tồn tại duy nhất quan hệ sản xuất xã hội chủ nghĩa dựa trên sở hữu công.","Là một kết cấu kinh tế thuần nhất, không còn sự đan xen giữa các thành phần kinh tế.","Là cơ cấu kinh tế nhiều thành phần với nhiều hình thức sở hữu đan xen, quá độ.","Quan hệ sản xuất tư bản chủ nghĩa giữ vai trò chủ đạo và định hướng nền kinh tế."],2],
+["Trong quá trình đổi mới ở Việt Nam hiện nay, Đảng Cộng sản Việt Nam chủ trương giải quyết mối quan hệ giữa đổi mới kinh tế và đổi mới chính trị theo nguyên tắc nào?",["Đổi mới chính trị triệt để trước để làm đòn bẩy thúc đẩy đổi mới kinh tế sau.","Chỉ tập trung đổi mới kinh tế toàn diện, giữ nguyên hoàn toàn hệ thống chính trị cũ.","Lấy đổi mới kinh tế làm trọng tâm, đồng thời từng bước đổi mới chính trị vững chắc.","Tiến hành đổi mới kinh tế và đổi mới chính trị với tốc độ và quy mô ngang bằng nhau."],2],
+["Trường hợp nào sau đây thể hiện sự tác động tiêu cực của kiến trúc thượng tầng đối với cơ sở hạ tầng trong lịch sử phát triển kinh tế Việt Nam?",["Nhà nước ban hành Luật Doanh nghiệp thông thoáng nhằm khuyến khích đầu tư tư nhân.","Chính phủ điều chỉnh chính sách tiền tệ để kiềm chế lạm phát và ổn định kinh tế vĩ mô.","Duy trì quá lâu cơ chế quản lý tập trung quan liêu, bao cấp khi sản xuất đã phát triển.","Xây dựng hệ thống an sinh xã hội nhằm bảo vệ quyền lợi của người lao động làm thuê."],2],
+["Luận điểm nào sau đây giải thích đúng nhất bản chất của việc xây dựng nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam dưới góc độ quy luật biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng?",["Dùng mệnh lệnh hành chính của nhà nước để thay thế hoàn toàn các quy luật thị trường.","Vận dụng vai trò định hướng của kiến trúc thượng tầng xã hội chủ nghĩa đối với kinh tế.","Xóa bỏ hoàn toàn sở hữu tư nhân để thiết lập chế độ công hữu thuần nhất ngay lập tức.","Tách rời hoàn toàn sự quản lý của nhà nước khỏi mọi hoạt động sản xuất kinh doanh."],1]
+];
+const L="ABCD",qs=document.getElementById("qs"),bar=document.getElementById("bar");
+qs.innerHTML=Q.map((q,i)=>`<div class="q"><b>Câu ${i+1}: ${q[0]}</b>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" onchange="cnt()"><span>${L[j]}. ${o}</span></label>`).join("")}</div>`).join("");
+function cnt(){const n=Q.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;document.getElementById("cn").textContent=`Đã làm ${n}/20 câu`}
+cnt();
+let left=300;window.T=setInterval(()=>{left--;const m=Math.floor(left/60),s=left%60,t=document.getElementById("tm");t.textContent=m+":"+String(s).padStart(2,"0");if(left<=60)t.style.color="var(--no)";if(left<=0){clearInterval(window.T);submitQ(true)}},1000);
+function submitQ(force){
+ const n=Q.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;
+ if(!force&&n<20&&!window.__c){window.__c=1;document.getElementById("cn").textContent=`Bạn mới làm ${n}/20 câu. Bấm “Nộp bài” lần nữa để nộp luôn.`;return}
+ let ok=0;
+ Q.forEach((q,i)=>{const labs=document.querySelectorAll(`input[name=q${i}]`);
+  labs.forEach((r,j)=>{r.disabled=true;const l=r.parentElement;if(j===q[2])l.classList.add("ok");else if(r.checked)l.classList.add("no")});
+  const c=document.querySelector(`input[name=q${i}]:checked`);if(c&&+c.value===q[2])ok++});
+ const s=(ok/20*10).toFixed(2).replace(/\.?0+$/,"");
+ document.getElementById("sc").textContent=s+"/10";
+ document.getElementById("dt").textContent=`Đúng ${ok}/20 câu. Đáp án đúng được tô xanh, đáp án sai của bạn tô đỏ.`;
+ document.getElementById("res").style.display="block";
+ document.getElementById("sub").style.display="none";clearInterval(window.T);bar.style.display="none";
+ scrollTo({top:0,behavior:"smooth"});
+}
+</script></body></html>
